@@ -99,7 +99,9 @@ RUN apt-get update -y && \
       unzip \
       procps && \
     # Install Deno - required for YouTube downloads (See yt-dlp#14404)
+    mkdir ./cache && \
     curl -fsSL https://deno.land/install.sh | DENO_INSTALL=/usr/local sh -s -- -y --no-modify-path && \
+
     # Apprise
     export PIPX_HOME=/opt/pipx && \
     export PIPX_BIN_DIR=/usr/local/bin && \
@@ -110,7 +112,7 @@ RUN apt-get update -y && \
     "linux/arm64")   echo "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux_aarch64" ;; \
     *)               echo "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux"        ;; esac) && \
     curl -L ${YT_DLP_DOWNLOAD} -o /usr/local/bin/yt-dlp && \
-    chmod a+rx /usr/local/bin/yt-dlp && \
+    chmod a+rx /usr/local/bin/yt-dlp && chmod a+rx /usr/local/bin/deno && \
     yt-dlp -U && \
     # Set the locale
     sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && locale-gen && \
